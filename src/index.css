@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', 'Noto Serif Bengali', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-bengali: 'Noto Serif Bengali', 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FBF9F5;
+    color: #171513;
+  }
+
+  html.dark body {
+    background-color: #0E0D0C;
+    color: #F4EFE6;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury drop-cap styling for Bengali and Latin opening paragraphs */
+.manuscript-dropcap::first-letter {
+  font-family: var(--font-bengali);
+  font-weight: 600;
+  font-size: 3.1em;
+  line-height: 0.9;
+  float: left;
+  margin-right: 0.28em;
+  margin-top: 0.08em;
+  color: #9A712D;
+}
+
+html.dark .manuscript-dropcap::first-letter {
+  color: #D4AF63;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
